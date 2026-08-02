@@ -1,2 +1,22 @@
-# Sumim
-This is a expense tracker app that helps users track their spending habits by recording their income and expenses.
+# Sumim(스밈)
+---
+## 프로젝트 소개
+스밈은 사용자의 수입, 지출 등의 내역을 기록하여 사용자 스스로가 자신의 소비 습관을 발견할 수 있도록 하는 가계부 앱입니다.
+---
+## 개발 기간
+미정
+## 개발 인원
+- 개인 프로젝트(1인 개발)
+---
+## 주요 기능
+- 날짜별 수입, 지출 입력 및 종합\
+- 카테고리 분류
+- 소비 패턴 분석
+- 지출 제한 금액 설정
+- 가계부 작성 리마인드
+---
+## 개발 환경
+- Java
+- VS code
+- Spring
+- MySQL
