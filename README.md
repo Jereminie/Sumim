@@ -36,12 +36,14 @@
 ---
 
 ## 개발 환경
-Backend
-- Java 25
-- Spring boot
+### Backend
+- Java
+- Spring Boot
 - Spring Data JPA
-Database
+
+### Database
 - MySQL
-Tools
-- VS code
-- Git/github
+
+### Tool
+- VS Code
+- Git / GitHub
