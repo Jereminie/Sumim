@@ -1,23 +1,70 @@
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class App {
     public static void main(String[] args) {
         App app = new App();
-        app.setExpense();
+        //app.setExpense();
         ExpenseBook expenseBook = new ExpenseBook();
+        Scanner scanner = new Scanner(System.in);
+
+        while (true) { 
+            System.out.println("""
+                원하시는 내용을 선택해주세요.
+                1. 지출 등록
+                2. 지출 확인
+                3. 소비패턴 분석
+                4. 종료
+            """);
+
+            
+            try {
+                int choice = scanner.nextInt();
+                scanner.nextLine();
+                
+                switch(choice) {
+                    case 1:
+                        app.setExpense(scanner);
+                        break;
+                    case 2:
+                        app.checkExpense();
+                        break;
+                    case 3:
+                        app.analyzeExpense();
+                        break;
+                    case 4:
+                        System.out.println("종료합니다.");
+                        System.exit(0);
+                    default:
+                        System.out.println("잘못된 입력입니다.1");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("잘못된 입력입니다.2");
+            }
+                
+                
+            // if (scanner.nextInt() == 1) {
+            //     app.setExpense();
+            // } else if (scanner.nextInt() == 2) {
+            //     app.checkExpense();
+            // } else if (scanner.nextInt() == 3) {
+            //     app.analyzeExpense();
+            // } else if (scanner.nextInt() == 4) {
+            //     System.out.println("종료합니다.");
+            //     break;
+            // }
+        }
     }
 
-    public void setExpense() {
+    public void setExpense(Scanner scanner) {
         Expense expense = new Expense();
 
         LocalDate date;
         int amount;
         String category;
         String memo;
-
-        Scanner scanner = new Scanner(System.in);
         
         while (true) { 
             try {
@@ -35,7 +82,6 @@ public class App {
             }
         }
         
-        
         while (true) { 
             System.out.println("가격: ");
             if (!scanner.hasNextInt()) {
@@ -44,9 +90,9 @@ public class App {
                 continue;
             }
             amount = scanner.nextInt();
+            //System.out.println(amount);
             break;
         }
-        
         
         // try {
         //     System.out.println("카테고리: ");
@@ -58,10 +104,11 @@ public class App {
             if (!scanner.hasNext()) {
                 System.out.println("잘못된 입력");
             }
-            category = scanner.next();
+            category = scanner.nextLine();
+            scanner.nextLine();     //enter 소비
+            //System.out.println(category);
             break;
         }
-        
         
         // try {
         //     System.out.println("메모: ");
@@ -75,6 +122,7 @@ public class App {
                 System.out.println("잘못된 입력");
             }
             memo = scanner.nextLine();
+            //System.out.println(memo);
             break;
         }
 
@@ -83,9 +131,15 @@ public class App {
         expense.setCategory(category);
         expense.setMemo(memo);
 
-        scanner.close();
-
-        
         //expenseBook.addExpense(expense);
+        System.out.println("지출이 입력되었습니다.");
+    }
+
+    public void checkExpense() {
+        System.out.println("checkexpense");
+    }
+
+    public void analyzeExpense() {
+        System.out.println("analyzeexpense");
     }
 }
