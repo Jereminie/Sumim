@@ -43,18 +43,6 @@ public class App {
             } catch (InputMismatchException e) {
                 System.out.println("잘못된 입력입니다.2");
             }
-                
-                
-            // if (scanner.nextInt() == 1) {
-            //     app.setExpense();
-            // } else if (scanner.nextInt() == 2) {
-            //     app.checkExpense();
-            // } else if (scanner.nextInt() == 3) {
-            //     app.analyzeExpense();
-            // } else if (scanner.nextInt() == 4) {
-            //     System.out.println("종료합니다.");
-            //     break;
-            // }
         }
     }
 
@@ -155,11 +143,11 @@ public class App {
             System.out.println("잘못된 날짜");
             }
         }
-        expenseBook.getExpense(date);
+        expenseBook.getExpenseByDate(date);
     }
 
     public void analyzeExpense() {
         //System.out.println("analyzeExpense");
-        
+
     }
 }
