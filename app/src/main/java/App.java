@@ -26,10 +26,10 @@ public class App {
                 
                 switch(choice) {
                     case 1:
-                        app.setExpense(scanner);
+                        app.setExpense(scanner, expenseBook);
                         break;
                     case 2:
-                        app.checkExpense();
+                        app.checkExpense(scanner, expenseBook);
                         break;
                     case 3:
                         app.analyzeExpense();
@@ -58,7 +58,7 @@ public class App {
         }
     }
 
-    public void setExpense(Scanner scanner) {
+    public void setExpense(Scanner scanner, ExpenseBook expenseBook) {
         Expense expense = new Expense();
 
         LocalDate date;
@@ -131,15 +131,35 @@ public class App {
         expense.setCategory(category);
         expense.setMemo(memo);
 
-        //expenseBook.addExpense(expense);
+        expenseBook.addExpense(expense);
         System.out.println("지출이 입력되었습니다.");
     }
 
-    public void checkExpense() {
-        System.out.println("checkexpense");
+    public void checkExpense(Scanner scanner, ExpenseBook expenseBook) {
+        LocalDate date;
+        //System.out.println("checkexpense");
+        // System.out.println("날짜를 입력하세요.");
+        // LocalDate date = LocalDate.parse(scanner.nextLine());
+        while (true) { 
+            try {
+                System.out.println("날짜: ");
+                String inputDate = scanner.nextLine();
+                if (inputDate.isEmpty()) {
+                    date = LocalDate.now();
+                    break;
+                } else {
+                    date = LocalDate.parse(inputDate);
+                    break;
+                }
+            } catch (DateTimeParseException e) {
+            System.out.println("잘못된 날짜");
+            }
+        }
+        expenseBook.getExpense(date);
     }
 
     public void analyzeExpense() {
-        System.out.println("analyzeexpense");
+        //System.out.println("analyzeExpense");
+        
     }
 }
