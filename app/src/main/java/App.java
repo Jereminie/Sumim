@@ -147,7 +147,7 @@ public class App {
     }
 
     public void analyzeExpense() {
-        //System.out.println("analyzeExpense");
+        System.out.println("analyzeExpense");
 
     }
 }
