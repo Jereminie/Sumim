@@ -47,6 +47,7 @@ public class App {
     }
 
     public void setExpense(Scanner scanner, ExpenseBook expenseBook) {
+        Database database = new Database();
         Expense expense = new Expense();
 
         LocalDate date;
@@ -119,7 +120,9 @@ public class App {
         expense.setCategory(category);
         expense.setMemo(memo);
 
-        expenseBook.addExpense(expense);
+        expenseBook.addExpense(expense);                            //지출을 List에 저장
+
+        database.addExpenseToDB(date, amount, category, memo);     //지출을 SQL에 저장
         System.out.println("지출이 입력되었습니다.");
     }
 
