@@ -15,7 +15,7 @@ public class App {
                 원하시는 내용을 선택해주세요.
                 1. 지출 등록
                 2. 지출 확인
-                3. 소비패턴 분석
+                3. 
                 4. 종료
             """);
 
@@ -32,7 +32,7 @@ public class App {
                         app.checkExpense(scanner, expenseBook);
                         break;
                     case 3:
-                        app.analyzeExpense();
+                        app.writeReasonOfExpense();
                         break;
                     case 4:
                         System.out.println("종료합니다.");
@@ -126,6 +126,8 @@ public class App {
         System.out.println("지출이 입력되었습니다.");
     }
 
+
+
     public void checkExpense(Scanner scanner, ExpenseBook expenseBook) {
         LocalDate date;
         //System.out.println("checkexpense");
@@ -149,8 +151,9 @@ public class App {
         expenseBook.getExpenseByDate(date);
     }
 
-    public void analyzeExpense() {
-        System.out.println("analyzeExpense");
 
+    
+    public void writeReasonOfExpense() {
+        System.out.println("Reason of Expense");
     }
 }
