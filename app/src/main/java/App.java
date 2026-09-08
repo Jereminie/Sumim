@@ -15,7 +15,7 @@ public class App {
                 원하시는 내용을 선택해주세요.
                 1. 지출 등록
                 2. 지출 확인
-                3. 
+                3. 소비 실험
                 4. 종료
             """);
 
@@ -32,7 +32,6 @@ public class App {
                         app.checkExpense(scanner, expenseBook);
                         break;
                     case 3:
-                        app.writeReasonOfExpense();
                         break;
                     case 4:
                         System.out.println("종료합니다.");
@@ -54,6 +53,7 @@ public class App {
         int amount;
         String category;
         String memo;
+        String reason;
         
         while (true) { 
             try {
@@ -126,8 +126,6 @@ public class App {
         System.out.println("지출이 입력되었습니다.");
     }
 
-
-
     public void checkExpense(Scanner scanner, ExpenseBook expenseBook) {
         LocalDate date;
         //System.out.println("checkexpense");
@@ -151,9 +149,4 @@ public class App {
         expenseBook.getExpenseByDate(date);
     }
 
-
-    
-    public void writeReasonOfExpense() {
-        System.out.println("Reason of Expense");
-    }
 }
