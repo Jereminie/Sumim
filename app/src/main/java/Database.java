@@ -17,7 +17,7 @@ public class Database {
         try {
             String url = "jdbc:mysql://localhost:3306/sumim";
             String username = "root";
-            String password = "alswjdcjs853**";
+            String password = System.getenv("DB_PASSWORD");
 
             connection = DriverManager.getConnection(
                 url,
