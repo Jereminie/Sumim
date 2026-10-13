@@ -25,7 +25,8 @@ public class Database {
                 password
             );
         } catch (SQLException e) {
-            System.out.println("SQL 연결에 실패했거나 SQL문이 틀렸습니다.");
+            System.out.println("SQL 연결에 실패했거나 SQL문이 틀렸습니다.4");
+            System.out.println(e.getMessage());
             e.printStackTrace();
         }
     }
@@ -33,7 +34,7 @@ public class Database {
 
     public void addExpenseToDB(LocalDate date, int amount, String category, String memo) {
         String sql = """
-                INSERT INTO expense (date, amount, category, memo)
+                INSERT INTO expenses (date, amount, category, memo)
                 VALUES(?, ?, ?, ?)
             """;
 
@@ -45,7 +46,8 @@ public class Database {
 
             pstmt.executeUpdate();
         } catch (SQLException e) {
-            System.out.println("SQL 연결에 실패했거나 SQL문이 틀렸습니다.");
+            System.out.println("SQL 연결에 실패했거나 SQL문이 틀렸습니다.3");
+            System.out.println(e.getMessage());
             e.printStackTrace();
         }
     }
@@ -55,7 +57,7 @@ public class Database {
 
         if (condition.getType() == SearchType.DATE) {
             String sql = """
-                    SELECT * FROM expense
+                    SELECT * FROM expenses
                     WHERE date = ?;
                     """;
             try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
@@ -74,14 +76,15 @@ public class Database {
                 }
                 return expenses;
             } catch (SQLException e) {
-                System.out.println("SQL 연결에 실패했거나 SQL문이 틀렸습니다.");
+                System.out.println("SQL 연결에 실패했거나 SQL문이 틀렸습니다.1");
+                System.out.println(e.getMessage());
                 return expenses;
             }
 
 
         } else if (condition.getType() == SearchType.CATEGORY) {
             String sql = """
-                    SELECT * FROM expense
+                    SELECT * FROM expenses
                     WHERE category = ?;
                     """;
             try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
@@ -100,7 +103,9 @@ public class Database {
                 }
                 return expenses;
             } catch (SQLException e) {
-                System.out.println("SQL 연결에 실패했거나 SQL문이 틀렸습니다.");
+                System.out.println("SQL 연결에 실패했거나 SQL문이 틀렸습니다.2");
+                System.out.println(e.getMessage());
+                e.printStackTrace();
                 return expenses;
             }
         }

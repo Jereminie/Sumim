@@ -41,4 +41,12 @@ public class Expense {
     }
 
     public Expense() {}
+
+    @Override
+    public String toString() {
+        return "날짜: " + date
+            + ", 금액: " + amount
+            + ", 카테고리: " + category
+            + ", 메모: " + memo;
+    }
 }
